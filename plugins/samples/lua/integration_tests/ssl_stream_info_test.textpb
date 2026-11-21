@@ -1,8 +1,44 @@
 env { log_path: "/dev/stdout" }
 test {
-  name: "OnRequestAndResponseTest"
-  properties {
-    path: "connection.tls_version"
-    value: "TLSv1.2"
+  name: "ssl_stream_info_test"
+  properties { path: "connection.tls_version" value: "TLSv1.2" }
+  properties { path: "connection.mtls" value: "\001" }
+  properties { path: "connection.peer_certificate_valid" value: "\001" }
+  properties { path: "connection.subject_peer_certificate" value: "peer-cert-subject" }
+  properties { path: "connection.subject_local_certificate" value: "local-cert-subject" }
+  properties { path: "connection.sha256_peer_certificate_digest" value: "peer-cert-digest" }
+  properties { path: "connection.uri_san_peer_certificate" value: "peer-uri-sans-1" }
+  properties { path: "connection.uri_san_local_certificate" value: "local-uri-sans-1" }
+  properties { path: "connection.dns_san_peer_certificate" value: "peer-dns-sans-1" }
+  properties { path: "connection.dns_san_local_certificate" value: "local-dns-sans-1" }
+  request_headers {
+    input { content: "GET / HTTP/1.1\r\n\r\n" }
+    result {
+      log { regex: ".*LUA_TEST sslConnection on request returns parsed tlsVersion: PASS.*" }
+      log { regex: ".*LUA_TEST sslConnection on request peerCertificatePresented is true: PASS.*" }
+      log { regex: ".*LUA_TEST sslConnection on request peerCertificateValidated is true: PASS.*" }
+      log { regex: ".*LUA_TEST sslConnection on request subjectPeerCertificate: PASS.*" }
+      log { regex: ".*LUA_TEST sslConnection on request subjectLocalCertificate: PASS.*" }
+      log { regex: ".*LUA_TEST sslConnection on request sha256PeerCertificateDigest: PASS.*" }
+      log { regex: ".*LUA_TEST sslConnection on request uriSanPeerCertificate (first SAN only): PASS.*" }
+      log { regex: ".*LUA_TEST sslConnection on request uriSanLocalCertificate (first SAN only): PASS.*" }
+      log { regex: ".*LUA_TEST sslConnection on request dnsSansPeerCertificate (first SAN only): PASS.*" }
+      log { regex: ".*LUA_TEST sslConnection on request dnsSansLocalCertificate (first SAN only): PASS.*" }
+    }
+  }
+  response_headers {
+    input { content: "HTTP/1.1 200 OK\r\n\r\n" }
+    result {
+      log { regex: ".*LUA_TEST sslConnection on response returns parsed tlsVersion: PASS.*" }
+      log { regex: ".*LUA_TEST sslConnection on response peerCertificatePresented is true: PASS.*" }
+      log { regex: ".*LUA_TEST sslConnection on response peerCertificateValidated is true: PASS.*" }
+      log { regex: ".*LUA_TEST sslConnection on response subjectPeerCertificate: PASS.*" }
+      log { regex: ".*LUA_TEST sslConnection on response subjectLocalCertificate: PASS.*" }
+      log { regex: ".*LUA_TEST sslConnection on response sha256PeerCertificateDigest: PASS.*" }
+      log { regex: ".*LUA_TEST sslConnection on response uriSanPeerCertificate (first SAN only): PASS.*" }
+      log { regex: ".*LUA_TEST sslConnection on response uriSanLocalCertificate (first SAN only): PASS.*" }
+      log { regex: ".*LUA_TEST sslConnection on response dnsSansPeerCertificate (first SAN only): PASS.*" }
+      log { regex: ".*LUA_TEST sslConnection on response dnsSansLocalCertificate (first SAN only): PASS.*" }
+    }
   }
 }
