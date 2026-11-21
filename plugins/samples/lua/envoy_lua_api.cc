@@ -816,9 +816,7 @@ absl::StatusOr<Metadata> Handle::GetMetadata() {
   return absl::UnimplementedError("unimplemented");
 }
 
-absl::StatusOr<StreamInfo> Handle::GetStreamInfo() {
-  return absl::UnimplementedError("unimplemented");
-}
+absl::StatusOr<StreamInfo> Handle::GetStreamInfo() { return StreamInfo(); }
 
 absl::StatusOr<Connection> Handle::GetConnection() {
   return absl::UnimplementedError("unimplemented");
